@@ -2,11 +2,11 @@ name: Close inactive pull request and issue
 on:
   schedule:
     - cron: "30 1 * * *"
-  workflow_dispatch:
+  workflow_dispatch: null
 
 jobs:
   close-issues:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       issues: write
       pull-requests: write
@@ -16,10 +16,14 @@ jobs:
           days-before-issue-stale: 60
           days-before-issue-close: 30
           stale-issue-label: "stale"
-          stale-issue-message: "This issue is stale because it has been open for 60 days with no activity."
-          close-issue-message: "This issue was closed because it has been inactive for 30 days since being marked as stale."
+          stale-issue-message: "This issue is stale because it has been open for 60
+            days with no activity."
+          close-issue-message: "This issue was closed because it has been inactive
+            for 30 days since being marked as stale."
           days-before-pr-stale: 60
           days-before-pr-close: 30
-          stale-pr-message: "This pull request is stale because it has been open for 60 days with no activity."
-          close-pr-message: "This pull request was closed because it has been inactive for 30 days since being marked as stale."
+          stale-pr-message: "This pull request is stale because it has been open for
+            60 days with no activity."
+          close-pr-message: "This pull request was closed because it has been inactive
+            for 30 days since being marked as stale."
           repo-token: ${{ secrets.GITHUB_TOKEN }}
